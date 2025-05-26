@@ -22,6 +22,7 @@
             spec = {
               { import = "plugins" },
             },
+            root = "${pkgs.vimUtils.packDir { myNeovimPackages = { start = [ pkgs.vimPlugins.lazy-nvim ]; opt = [ ]; }; }}/pack/myNeovimPackages/start",
             performance = {
               reset_packpath = false,
               rtp = {
