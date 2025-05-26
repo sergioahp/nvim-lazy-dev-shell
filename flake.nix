@@ -1,5 +1,5 @@
 {
-  description = "nvim with image.nvim";
+  description = "nvim with lazy";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
@@ -9,13 +9,34 @@
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
       config = pkgs.neovimUtils.makeNeovimConfig {
-        plugins = [ pkgs.vimPlugins.image-nvim ];
-        extraLuaPackages = p: [ p.magick ];
-        extraPackages = p: [ p.imagemagick p.ueberzug ];
-        customRC = ''
-          lua << EOF
-          require("image").setup({backend="ueberzug"})
-          EOF
+        plugins = with pkgs.vimPlugins; [
+          lazy-nvim
+          which-key-nvim
+          nvim-treesitter
+        ];
+        extraLuaPackages = p: [];
+        extraPackages = p: [];
+        luaRcContent = ''
+          vim.g.mapleader = " "
+          require("lazy").setup({
+            spec = {
+              { import = "plugins" },
+            },
+            performance = {
+              reset_packpath = false,
+              rtp = {
+                reset = false,
+              }
+            },
+            dev = {
+              path = "${pkgs.vimUtils.packDir { myNeovimPackages = { start = [ pkgs.vimPlugins.lazy-nvim ]; opt = [ ]; }; }}/pack/myNeovimPackages/start",
+              patterns = { "" },
+            },
+            install = {
+              missing = false,
+            },
+
+          })
         '';
       };
       neovim-custom = pkgs.wrapNeovimUnstable
@@ -26,7 +47,6 @@
       devShells.x86_64-linux.default = pkgs.mkShell {
         buildInputs = [
           neovim-custom
-          pkgs.ueberzugpp
         ];
       };
 
