@@ -47,7 +47,9 @@
               lazy-nix-helper-nvim
               lazy-nvim
               which-key-nvim
-              nvim-treesitter
+              (nvim-treesitter.withPlugins (plugins: with plugins; [
+                lua
+              ]))
             ])}
             }
             local lazy_nix_helper_path = "${lazy-nix-helper-nvim}"
@@ -118,7 +120,9 @@
           lazy-nix-helper-nvim
           lazy-nvim
           which-key-nvim
-          nvim-treesitter
+          (nvim-treesitter.withPlugins (plugins: with plugins; [
+            lua
+          ]))
         ];
       };
 
