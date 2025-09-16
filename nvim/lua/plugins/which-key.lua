@@ -3,7 +3,8 @@ return {
   -- with the active keybindings of the command you started typing.
   {
     "folke/which-key.nvim",
-    enabled = false,
+    dir = require("lazy-nix-helper").get_plugin_path("which-key.nvim"),
+    enabled = true,
     event = "VeryLazy",
     opts = {
       plugins = { spelling = true },
