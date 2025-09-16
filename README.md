@@ -2,6 +2,8 @@
 
 A reproducible Neovim setup that uses Nix for plugin installation/updates and lazy.nvim for configuration and lazy loading.
 
+**Note**: This is my personal development environment with my developer tooling and configuration preferences.
+
 ## Features
 
 - **Nix-managed plugins**: All plugins installed via Nix for reproducibility
