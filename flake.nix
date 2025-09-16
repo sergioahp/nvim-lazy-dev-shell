@@ -1,6 +1,10 @@
 {
   description = "nvim with lazy";
 
+  # Goal: Use lazy.nvim for lazy loading and configuration, but manage
+  # plugin installation/updates via Nix. Lazy should look at Nix store
+  # paths for plugins rather than installing them itself.
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
   };
@@ -47,6 +51,10 @@
       } ''
         mkdir -p $out/bin
         makeWrapper ${neovim-base}/bin/nvim $out/bin/nvim \
+          --set XDG_DATA_HOME "\$PWD/.local/share" \
+          --set XDG_CONFIG_HOME "\$PWD/.local/config" \
+          --set XDG_STATE_HOME "\$PWD/.local/state" \
+          --set XDG_CACHE_HOME "\$PWD/.local/cache" \
           --add-flags "-u \$PWD/nvim/init.lua" \
           --add-flags "--cmd 'let g:local_config_dir=\"\$PWD/nvim\"'" \
           --add-flags "--cmd 'set rtp+=\$PWD/nvim'"

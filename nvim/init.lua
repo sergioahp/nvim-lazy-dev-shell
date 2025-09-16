@@ -5,9 +5,6 @@ vim.g.mapleader = " "
 local local_dir = vim.g.local_config_dir or vim.fn.getcwd() .. "/nvim"
 vim.opt.rtp:prepend(local_dir)
 
--- Load plugins from local lua/plugins directory
-require("nvim-treesitter")
-
 -- Attempt to load plugins if they exist
 local function safe_require(module)
   local ok, result = pcall(require, module)
@@ -18,14 +15,10 @@ local function safe_require(module)
   return result
 end
 
--- Try to load which-key if available
-safe_require("plugins.which-key")
-
--- Set up lazy.nvim if available
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if vim.fn.empty(vim.fn.glob(lazypath)) ~= 1 then
-  -- Lazy is already installed, configure it
-  require("lazy").setup({
+-- Set up lazy.nvim (provided by nix)
+local lazy = safe_require("lazy")
+if lazy then
+  lazy.setup({
     spec = {
       { import = "plugins" },
     },
