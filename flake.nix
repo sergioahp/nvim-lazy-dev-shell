@@ -16,31 +16,6 @@
           which-key-nvim
           nvim-treesitter
         ];
-        extraLuaPackages = p: [];
-        extraPackages = p: [];
-        luaRcContent = ''
-          vim.g.mapleader = " "
-          require("lazy").setup({
-            spec = {
-              { import = "plugins" },
-            },
-            root = "${pkgs.vimUtils.packDir { myNeovimPackages = { start = [ pkgs.vimPlugins.lazy-nvim ]; opt = [ ]; }; }}/pack/myNeovimPackages/start",
-            performance = {
-              reset_packpath = true,
-              rtp = {
-                reset = true,
-              }
-            },
-            dev = {
-              path = "${pkgs.vimUtils.packDir { myNeovimPackages = { start = [ pkgs.vimPlugins.lazy-nvim ]; opt = [ ]; }; }}/pack/myNeovimPackages/start",
-              patterns = { "" },
-            },
-            install = {
-              missing = false,
-            },
-
-          })
-        '';
       } // { wrapRc = false; };
 
       # Create a custom script to launch neovim with local config
